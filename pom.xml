@@ -21,6 +21,7 @@
         <module>ms-eureka</module>
         <module>ms-config</module>
         <module>ms-customer-server</module>
+        <module>ms-account-server</module>
     </modules>
 
     <properties>
