@@ -19,6 +19,7 @@
     <modules>
         <module>ms-gateway</module>
         <module>ms-eureka</module>
+        <module>ms-config</module>
     </modules>
 
     <properties>
