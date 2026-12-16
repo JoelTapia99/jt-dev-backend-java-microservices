@@ -9,7 +9,7 @@ WORKDIR /workspace
 
 COPY . .
 
-RUN chmod +x mvnw
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
 
 RUN --mount=type=cache,target=/root/.m2 \
         ./mvnw -B -ntp -pl ":${MODULE_NAME}" -am clean package -DskipTests
