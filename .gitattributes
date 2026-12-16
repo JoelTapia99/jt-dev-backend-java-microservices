@@ -1,0 +1,21 @@
+# Automatic text normalization
+* text=auto
+
+# Maven Wrapper
+mvnw text eol=lf
+mvnw.cmd text eol=crlf
+
+# Shell scripts
+*.sh text eol=lf
+
+# Docker
+Dockerfile* text eol=lf
+
+# Configuration files
+*.yml text eol=lf
+*.yaml text eol=lf
+*.properties text eol=lf
+
+# Java
+*.java text eol=lf
+*.xml text eol=lf
