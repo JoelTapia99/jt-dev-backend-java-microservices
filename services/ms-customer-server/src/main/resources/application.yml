@@ -1,26 +1,31 @@
 server:
-  port: 8090
+  port: ${CUSTOMER_PORT:8090}
 
 spring:
   application:
     name: ms-customer-server
+
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/customer-db
-    username: postgres
-    password: admin
+    url: jdbc:postgresql://${CUSTOMER_DB_HOST:localhost}:${CUSTOMER_DB_PORT:5432}/${CUSTOMER_DB_NAME:customer_db}
+    username: ${CUSTOMER_DB_USERNAME}
+    password: ${CUSTOMER_DB_PASSWORD}
+
   jpa:
     hibernate:
-      ddl-auto: create
-    database: postgresql
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+
   config:
-    import: optional:configserver:http://localhost:8888
+    import: "optional:configserver:http://${CONFIG_HOST:localhost}:${CONFIG_PORT:8888}"
 
 eureka:
-  instance:
-    hostname: localhost
   client:
-    serviceUrl:
-      defaultZone: http://localhost:8761/eureka/
+    service-url:
+      defaultZone: http://${EUREKA_HOST:localhost}:${EUREKA_PORT:8761}/eureka/
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
