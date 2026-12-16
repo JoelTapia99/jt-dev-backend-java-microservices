@@ -14,8 +14,8 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <groupId>com.ms.customer.service</groupId>
-    <artifactId>ms-customer-server</artifactId>
+    <groupId>com.ms.account.service</groupId>
+    <artifactId>ms-account-server</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
     <build>
