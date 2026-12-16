@@ -13,8 +13,9 @@
     <groupId>com.ms.eureka</groupId>
     <artifactId>ms-eureka</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name/>
-    <description/>
+
+    <name>ms-eureka</name>
+    <description>Service registry and discovery</description>
     <url/>
     <licenses>
         <license/>

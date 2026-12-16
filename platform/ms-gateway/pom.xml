@@ -13,8 +13,9 @@
     <groupId>com.ms.gateway</groupId>
     <artifactId>ms-gateway</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name/>
-    <description/>
+
+    <name>ms-gateway</name>
+    <description>API Gateway service</description>
     <url/>
     <licenses>
         <license/>

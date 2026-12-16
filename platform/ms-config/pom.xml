@@ -13,8 +13,9 @@
     <groupId>com.ms.config</groupId>
     <artifactId>ms-config</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name/>
-    <description/>
+
+    <name>ms-config</name>
+    <description>Centralized configuration service</description>
     <url/>
     <licenses>
         <license/>
