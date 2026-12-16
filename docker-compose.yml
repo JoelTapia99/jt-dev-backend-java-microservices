@@ -113,6 +113,46 @@ services:
     networks:
       - banking-network
 
+  ms-account-server:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.java
+      args:
+        MODULE_NAME: ms-account-server
+        MODULE_PATH: services/ms-account-server
+
+    image: banking/ms-account-server:1.0
+
+    environment:
+      ACCOUNT_PORT: ${ACCOUNT_PORT:-8091}
+
+      ACCOUNT_DB_HOST: ${ACCOUNT_DB_HOST:-account-db}
+      ACCOUNT_DB_PORT: ${ACCOUNT_DB_PORT:-5432}
+      ACCOUNT_DB_NAME: ${ACCOUNT_DB_NAME:?Database name is required}
+      ACCOUNT_DB_USERNAME: ${ACCOUNT_DB_USERNAME:?Database username is required}
+      ACCOUNT_DB_PASSWORD: ${ACCOUNT_DB_PASSWORD:?Database password is required}
+
+      EUREKA_HOST: ${EUREKA_HOST:-ms-eureka}
+      EUREKA_PORT: ${EUREKA_PORT:-8761}
+
+      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
+
+      SPRING_CLOUD_CONFIG_ENABLED: "false"
+
+    ports:
+      - "${ACCOUNT_PORT:-8091}:${ACCOUNT_PORT:-8091}"
+
+    depends_on:
+      account-db:
+        condition: service_healthy
+      ms-eureka:
+        condition: service_started
+
+    restart: on-failure
+
+    networks:
+      - banking-network
+
 networks:
   banking-network:
     driver: bridge
