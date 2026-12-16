@@ -1,0 +1,25 @@
+FROM eclipse-temurin:21-jdk AS builder
+
+ARG MODULE_NAME
+ARG MODULE_PATH
+
+WORKDIR /workspace
+
+COPY . .
+
+RUN chmod +x mvnw
+
+RUN ./mvnw -pl ":${MODULE_NAME}" -am clean package -DskipTests
+
+RUN cp "${MODULE_PATH}"/target/*.jar /workspace/app.jar
+
+
+FROM eclipse-temurin:21-jre AS runtime
+
+WORKDIR /app
+
+COPY --from=builder /workspace/app.jar app.jar
+
+USER 10001
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
