@@ -13,5 +13,5 @@ eureka:
   client:
     registerWithEureka: false
     fetchRegistry: false
-    server-url:
+    service-url:
       defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
