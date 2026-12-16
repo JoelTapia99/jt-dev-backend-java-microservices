@@ -1,3 +1,5 @@
+# syntax=docker/dockerfile:1
+
 FROM eclipse-temurin:21-jdk AS builder
 
 ARG MODULE_NAME
@@ -9,10 +11,10 @@ COPY . .
 
 RUN chmod +x mvnw
 
-RUN ./mvnw -pl ":${MODULE_NAME}" -am clean package -DskipTests
+RUN --mount=type=cache,target=/root/.m2 \
+        ./mvnw -B -ntp -pl ":${MODULE_NAME}" -am clean package -DskipTests
 
 RUN cp "${MODULE_PATH}"/target/*.jar /workspace/app.jar
-
 
 FROM eclipse-temurin:21-jre AS runtime
 

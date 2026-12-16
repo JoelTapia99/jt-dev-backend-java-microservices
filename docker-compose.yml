@@ -27,12 +27,12 @@ services:
     image: postgres:17
 
     environment:
-      POSTGRES_DB: ${CUSTOMER_DB_NAME}
-      POSTGRES_USER: ${CUSTOMER_DB_USERNAME}
-      POSTGRES_PASSWORD: ${CUSTOMER_DB_PASSWORD}
+      POSTGRES_DB: ${CUSTOMER_DB_NAME:?Database name is required}
+      POSTGRES_USER: ${CUSTOMER_DB_USERNAME:?Database username is required}
+      POSTGRES_PASSWORD: ${CUSTOMER_DB_PASSWORD:?Database password is required}
 
     ports:
-      - "5432:5432"
+      - "127.0.0.1:${CUSTOMER_DB_EXTERNAL_PORT:-5432}:5432"
 
     volumes:
       - customer-db-data:/var/lib/postgresql/data
@@ -57,7 +57,7 @@ services:
       POSTGRES_PASSWORD: ${ACCOUNT_DB_PASSWORD}
 
     ports:
-      - "5433:5432"
+      - "127.0.0.1:${ACCOUNT_DB_EXTERNAL_PORT:-5433}:5432"
 
     volumes:
       - account-db-data:/var/lib/postgresql/data
