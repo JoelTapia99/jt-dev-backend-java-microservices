@@ -18,6 +18,7 @@
 
     <modules>
         <module>ms-gateway</module>
+        <module>ms-eureka</module>
     </modules>
 
     <properties>
