@@ -1,10 +1,10 @@
 package com.ms.customer.service.shared.api.exception;
 
-import com.ms.customer.service.feature.customer.application.exception.CustomerAlreadyExistsException;
-import com.ms.customer.service.feature.customer.application.exception.CustomerNotFoundException;
-import com.ms.customer.service.feature.customer.domain.exception.InvalidCustomerException;
+import com.ms.customer.service.shared.application.exception.ResourceConflictException;
+import com.ms.customer.service.shared.application.exception.ResourceNotFoundException;
+import com.ms.customer.service.shared.domain.exception.DomainException;
+
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,13 +18,12 @@ import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(CustomerNotFoundException.class)
+    @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFound(
-            CustomerNotFoundException exception,
+            ResourceNotFoundException exception,
             HttpServletRequest request
     ) {
         return buildResponse(
@@ -35,9 +34,9 @@ public class GlobalExceptionHandler {
         );
     }
 
-    @ExceptionHandler(CustomerAlreadyExistsException.class)
+    @ExceptionHandler(ResourceConflictException.class)
     public ResponseEntity<ErrorResponse> handleConflict(
-            CustomerAlreadyExistsException exception,
+            ResourceConflictException exception,
             HttpServletRequest request
     ) {
         return buildResponse(
@@ -48,9 +47,9 @@ public class GlobalExceptionHandler {
         );
     }
 
-    @ExceptionHandler(InvalidCustomerException.class)
+    @ExceptionHandler(DomainException.class)
     public ResponseEntity<ErrorResponse> handleDomainException(
-            InvalidCustomerException exception,
+            DomainException exception,
             HttpServletRequest request
     ) {
         return buildResponse(

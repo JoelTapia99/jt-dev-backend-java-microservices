@@ -1,6 +1,9 @@
 package com.ms.customer.service.feature.customer.domain.exception;
 
-public class InvalidCustomerException extends RuntimeException {
+import com.ms.customer.service.shared.domain.exception.DomainException;
+
+public class InvalidCustomerException extends DomainException {
+
     public InvalidCustomerException(String message) {
         super(message);
     }
