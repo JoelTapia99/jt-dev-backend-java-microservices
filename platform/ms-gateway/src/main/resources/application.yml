@@ -13,12 +13,21 @@ spring:
       server:
         webmvc:
           routes:
+
             - id: customer-service
               uri: lb://ms-customer-server
               predicates:
                 - Path=/clientes,/clientes/**
 
+            - id: account-service
+              uri: lb://ms-account-server
+              predicates:
+                - Path=/cuentas,/cuentas/**
+
 eureka:
+  instance:
+    prefer-ip-address: ${EUREKA_PREFER_IP_ADDRESS:false}
+
   client:
     service-url:
       defaultZone: http://${EUREKA_HOST:localhost}:${EUREKA_PORT:8761}/eureka/

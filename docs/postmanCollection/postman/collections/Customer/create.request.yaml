@@ -1,0 +1,38 @@
+$kind: http-request
+url: "{{BASE_URL}}/clientes"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Jose Lema\",\r
+
+    \    \"gender\": \"MALE\",\r
+
+    \    \"age\": 30,\r
+
+    \    \"identification\": \"1712345606\",\r
+
+    \    \"address\": \"Otavalo sn y principal\",\r
+
+    \    \"phone\": \"098254785\",\r
+
+    \    \"password\": \"1234\",\r
+
+    \    \"active\": true\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Customer created successfully", function () {
+          pm.response.to.have.status(201);
+      });
+
+      if (pm.response.code === 201) {
+          const response = pm.response.json();
+
+          pm.environment.set("CUSTOMER_ID", response.customerId);
+      }
+    language: text/javascript
+order: 6000
