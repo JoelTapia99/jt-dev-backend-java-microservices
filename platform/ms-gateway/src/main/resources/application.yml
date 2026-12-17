@@ -13,10 +13,16 @@ spring:
       server:
         webmvc:
           routes:
+
             - id: customer-service
               uri: lb://ms-customer-server
               predicates:
                 - Path=/clientes,/clientes/**
+
+            - id: account-service
+              uri: lb://ms-account-server
+              predicates:
+                - Path=/cuentas,/cuentas/**
 
 eureka:
   client:
