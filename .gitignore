@@ -16,3 +16,6 @@ target/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Postman generated dependencies
+**/postman/.dependencies/
