@@ -57,6 +57,26 @@ class CustomerTest {
     }
 
     @Test
+    void shouldRejectMissingRequiredFields() {
+        assertThrows(InvalidCustomerException.class,
+                () -> Customer.create(" ", Gender.MALE, 30, "1712345678",
+                        "Otavalo", "098254785", "test-password-hash", true));
+        assertThrows(InvalidCustomerException.class,
+                () -> Customer.create("Jose Lema", null, 30, "1712345678",
+                        "Otavalo", "098254785", "test-password-hash", true));
+        assertThrows(InvalidCustomerException.class,
+                () -> Customer.create("Jose Lema", Gender.MALE, 30, " ",
+                        "Otavalo", "098254785", "test-password-hash", true));
+    }
+
+    @Test
+    void shouldRejectInvalidPasswordHash() {
+        assertThrows(InvalidCustomerException.class,
+                () -> Customer.create("Jose Lema", Gender.MALE, 30,
+                        "1712345678", "Otavalo", "098254785", " ", true));
+    }
+
+    @Test
     void shouldDeactivateCustomer() {
 
         Customer customer = createCustomer();

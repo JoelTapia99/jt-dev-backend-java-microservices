@@ -78,6 +78,8 @@ public class CustomerService {
         Customer customer = findCustomer(customerId);
 
         customerRepository.delete(customer);
+
+        eventPublisher.deleted(CustomerEvent.from(customer));
     }
 
     private Customer findCustomer(UUID customerId) {
