@@ -1,0 +1,24 @@
+# Git
+.git
+
+# IntelliJ IDEA
+.idea
+**/*.iml
+
+# Maven
+**/target
+
+# Environment variables
+**/.env
+**/.env.*
+
+# Logs
+**/*.log
+
+# Documentation
+docs/
+README.md
+
+# Operating system
+**/.DS_Store
+**/Thumbs.db

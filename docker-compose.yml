@@ -1,0 +1,162 @@
+name: banking-microservices
+
+services:
+
+  ms-eureka:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.java
+      args:
+        MODULE_NAME: ms-eureka
+        MODULE_PATH: platform/ms-eureka
+
+    image: banking/ms-eureka:1.0
+
+    environment:
+      EUREKA_PORT: ${EUREKA_PORT:-8761}
+      EUREKA_HOST: ms-eureka
+      SPRING_CLOUD_CONFIG_ENABLED: "false"
+
+    ports:
+      - "${EUREKA_PORT:-8761}:${EUREKA_PORT:-8761}"
+
+    networks:
+      - banking-network
+
+  customer-db:
+    image: postgres:17
+
+    environment:
+      POSTGRES_DB: ${CUSTOMER_DB_NAME:?Database name is required}
+      POSTGRES_USER: ${CUSTOMER_DB_USERNAME:?Database username is required}
+      POSTGRES_PASSWORD: ${CUSTOMER_DB_PASSWORD:?Database password is required}
+
+    ports:
+      - "127.0.0.1:${CUSTOMER_DB_EXTERNAL_PORT:-5434}:5432"
+
+    volumes:
+      - customer-db-data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - banking-network
+
+  account-db:
+    image: postgres:17
+
+    environment:
+      POSTGRES_DB: ${ACCOUNT_DB_NAME}
+      POSTGRES_USER: ${ACCOUNT_DB_USERNAME}
+      POSTGRES_PASSWORD: ${ACCOUNT_DB_PASSWORD}
+
+    ports:
+      - "127.0.0.1:${ACCOUNT_DB_EXTERNAL_PORT:-5435}:5432"
+
+    volumes:
+      - account-db-data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - banking-network
+
+  ms-customer-server:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.java
+      args:
+        MODULE_NAME: ms-customer-server
+        MODULE_PATH: services/ms-customer-server
+
+    image: banking/ms-customer-server:1.0
+
+    environment:
+      CUSTOMER_PORT: ${CUSTOMER_PORT:-8090}
+
+      CUSTOMER_DB_HOST: ${CUSTOMER_DB_HOST:-customer-db}
+      CUSTOMER_DB_PORT: ${CUSTOMER_DB_PORT:-5432}
+      CUSTOMER_DB_NAME: ${CUSTOMER_DB_NAME:?Database name is required}
+      CUSTOMER_DB_USERNAME: ${CUSTOMER_DB_USERNAME:?Database username is required}
+      CUSTOMER_DB_PASSWORD: ${CUSTOMER_DB_PASSWORD:?Database password is required}
+
+      EUREKA_HOST: ${EUREKA_HOST:-ms-eureka}
+      EUREKA_PORT: ${EUREKA_PORT:-8761}
+
+      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
+
+      SPRING_CLOUD_CONFIG_ENABLED: "false"
+
+    ports:
+      - "${CUSTOMER_PORT:-8090}:${CUSTOMER_PORT:-8090}"
+
+    depends_on:
+      customer-db:
+        condition: service_healthy
+      ms-eureka:
+        condition: service_started
+
+    restart: on-failure
+
+    networks:
+      - banking-network
+
+  ms-account-server:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.java
+      args:
+        MODULE_NAME: ms-account-server
+        MODULE_PATH: services/ms-account-server
+
+    image: banking/ms-account-server:1.0
+
+    environment:
+      ACCOUNT_PORT: ${ACCOUNT_PORT:-8091}
+
+      ACCOUNT_DB_HOST: ${ACCOUNT_DB_HOST:-account-db}
+      ACCOUNT_DB_PORT: ${ACCOUNT_DB_PORT:-5432}
+      ACCOUNT_DB_NAME: ${ACCOUNT_DB_NAME:?Database name is required}
+      ACCOUNT_DB_USERNAME: ${ACCOUNT_DB_USERNAME:?Database username is required}
+      ACCOUNT_DB_PASSWORD: ${ACCOUNT_DB_PASSWORD:?Database password is required}
+
+      EUREKA_HOST: ${EUREKA_HOST:-ms-eureka}
+      EUREKA_PORT: ${EUREKA_PORT:-8761}
+
+      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
+
+      SPRING_CLOUD_CONFIG_ENABLED: "false"
+
+    ports:
+      - "${ACCOUNT_PORT:-8091}:${ACCOUNT_PORT:-8091}"
+
+    depends_on:
+      account-db:
+        condition: service_healthy
+      ms-eureka:
+        condition: service_started
+
+    restart: on-failure
+
+    networks:
+      - banking-network
+
+networks:
+  banking-network:
+    driver: bridge
+
+volumes:
+  customer-db-data:
+  account-db-data:
