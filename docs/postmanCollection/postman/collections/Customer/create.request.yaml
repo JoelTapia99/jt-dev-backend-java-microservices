@@ -5,13 +5,13 @@ body:
   type: json
   content: "{\r
 
-    \    \"name\": \"Jose Lema\",\r
+    \    \"name\": \"Rabit Jose Lema\",\r
 
     \    \"gender\": \"MALE\",\r
 
     \    \"age\": 30,\r
 
-    \    \"identification\": \"1712345607\",\r
+    \    \"identification\": \"1712345600\",\r
 
     \    \"address\": \"Otavalo sn y principal\",\r
 
