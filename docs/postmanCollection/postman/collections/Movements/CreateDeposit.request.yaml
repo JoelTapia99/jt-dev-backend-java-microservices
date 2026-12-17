@@ -5,24 +5,25 @@ body:
   type: json
   content: "{\r
 
-    \  \"accountId\": \"{{ACCOUNT_ID}}\",\r
+    \    \"accountId\": \"{{ACCOUNT_ID}}\",\r
 
-    \  \"transactionType\": \"DEPOSIT\",\r
+    \    \"transactionType\": \"DEPOSIT\",\r
 
-    \  \"amount\": 600\r
+    \    \"amount\": 500.00\r
 
     }"
 scripts:
   - type: afterResponse
     code: |-
-      pm.test("Transaction created successfully", function () {
+      pm.test("Deposit created successfully", function () {
           pm.response.to.have.status(201);
-      });
 
-      if (pm.response.code === 201) {
           const response = pm.response.json();
 
+          pm.expect(response.balance).to.eql(1500);
+
+          pm.environment.set("DEPOSIT_ID", response.id);
           pm.environment.set("TRANSACTION_ID", response.id);
-      }
+      });
     language: text/javascript
 order: 1000

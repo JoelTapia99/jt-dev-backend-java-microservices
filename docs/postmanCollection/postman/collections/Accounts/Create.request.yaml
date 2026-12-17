@@ -7,11 +7,11 @@ body:
 
     \    \"customerId\": \"{{CUSTOMER_ID}}\",\r
 
-    \    \"accountNumber\": \"478758\",\r
+    \    \"accountNumber\": \"478759\",\r
 
     \    \"accountType\": \"SAVINGS\",\r
 
-    \    \"initialBalance\": 1000,\r
+    \    \"initialBalance\": 1000.00,\r
 
     \    \"active\": true\r
 

@@ -5,11 +5,25 @@ body:
   type: json
   content: "{\r
 
-    \  \"accountId\": \"{{ACCOUNT_ID}}\",\r
+    \    \"accountId\": \"{{ACCOUNT_ID}}\",\r
 
-    \  \"transactionType\": \"WITHDRAWAL\",\r
+    \    \"transactionType\": \"WITHDRAWAL\",\r
 
-    \  \"amount\": -575\r
+    \    \"amount\": -300.00\r
 
     }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Withdrawal created successfully", function () {
+          pm.response.to.have.status(201);
+
+          const response = pm.response.json();
+
+          pm.expect(response.balance).to.eql(1200);
+
+          pm.environment.set("WITHDRAWAL_ID", response.id);
+          pm.environment.set("TRANSACTION_ID", response.id);
+      });
+    language: text/javascript
 order: 2000
