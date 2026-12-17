@@ -43,6 +43,16 @@ class AccountTest {
     }
 
     @Test
+    void shouldRejectInvalidAccountNumbers() {
+        assertThrows(InvalidAccountException.class,
+                () -> Account.create(UUID.randomUUID(), "123", AccountType.SAVINGS,
+                        new BigDecimal("100.00"), true));
+        assertThrows(InvalidAccountException.class,
+                () -> Account.create(UUID.randomUUID(), "ABC478758", AccountType.SAVINGS,
+                        new BigDecimal("100.00"), true));
+    }
+
+    @Test
     void shouldDepositSuccessfully() {
 
         Account account = createAccount();
