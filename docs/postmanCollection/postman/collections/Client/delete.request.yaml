@@ -1,7 +1,7 @@
 $kind: http-request
-url: "{{BASE_URL}}/clientes/b8f4038c-31d8-4017-b0c2-c5782b4f1b15"
-method: PATCH
+url: "{{BASE_URL}}/clientes/f3d06ee3-89bd-4e9a-a9b6-d8a4fabde93d"
+method: DELETE
 body:
   type: json
   content: "{\r\n  \"active\": false\r\n}"
-order: 2771
+order: 2000

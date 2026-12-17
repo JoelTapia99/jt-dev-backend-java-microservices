@@ -1,0 +1,8 @@
+$kind: http-request
+name: partialUpdate
+url: "{{BASE_URL}}/clientes/b8f4038c-31d8-4017-b0c2-c5782b4f1b15"
+method: PATCH
+body:
+  type: json
+  content: "{\r\n  \"active\": false\r\n}"
+order: 1338
