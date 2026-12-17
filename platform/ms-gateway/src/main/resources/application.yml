@@ -24,6 +24,11 @@ spring:
               predicates:
                 - Path=/cuentas,/cuentas/**
 
+            - id: transaction-service
+              uri: lb://ms-account-server
+              predicates:
+                - Path=/movimientos,/movimientos/**
+
 eureka:
   instance:
     prefer-ip-address: ${EUREKA_PREFER_IP_ADDRESS:false}

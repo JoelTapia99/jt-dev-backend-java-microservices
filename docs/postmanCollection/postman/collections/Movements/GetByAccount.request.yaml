@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{BASE_URL}}/movimientos?accountId={{ACCOUNT_ID}}"
+method: GET
+queryParams:
+  accountId: "{{ACCOUNT_ID}}"
+order: 4000

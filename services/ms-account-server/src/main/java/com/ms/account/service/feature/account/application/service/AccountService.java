@@ -63,7 +63,10 @@ public class AccountService {
     @Transactional
     public void delete(UUID id) {
 
-        Account account = findAccount(id);
+        Account account = accountRepository.findByIdForUpdate(id)
+                .orElseThrow(
+                        () -> new AccountNotFoundException(id)
+                );
 
         if (account.getAvailableBalance().signum() != 0) {
             throw new AccountDeletionException();
