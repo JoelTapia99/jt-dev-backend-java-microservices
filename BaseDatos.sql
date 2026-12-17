@@ -1,0 +1,23 @@
+-- ==========================================
+-- BANKING MICROSERVICES
+-- Database initialization
+-- PostgreSQL 17
+-- ==========================================
+
+-- This project follows the Database per Service pattern.
+--
+-- Customer Service:
+--   Database: customer_db
+--   Tables: persons, customers
+--
+-- Account Service:
+--   Database: account_db
+--   Tables: customer_references, accounts, transactions
+--
+-- Docker Compose creates both databases independently.
+-- Execute each schema against its corresponding PostgreSQL server.
+--
+-- Initialization scripts:
+--
+-- infrastructure/database/customer/01-schema.sql
+-- infrastructure/database/account/01-schema.sql
