@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{BASE_URL}}/movimientos"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"accountId\": \"{{ACCOUNT_ID}}\",\r
+
+    \  \"transactionType\": \"WITHDRAWAL\",\r
+
+    \  \"amount\": -575\r
+
+    }"
+order: 2000

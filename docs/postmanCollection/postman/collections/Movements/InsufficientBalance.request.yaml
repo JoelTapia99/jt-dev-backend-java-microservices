@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{BASE_URL}}/movimientos"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"accountId\": \"{{ACCOUNT_ID}}\",\r
+
+    \    \"transactionType\": \"WITHDRAWAL\",\r
+
+    \    \"amount\": -99999999\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Insufficient balance", function () {
+          pm.response.to.have.status(400);
+
+          const response = pm.response.json();
+
+          pm.expect(response.message)
+              .to.eql("Saldo no disponible");
+      });
+    language: text/javascript
+order: 9000
