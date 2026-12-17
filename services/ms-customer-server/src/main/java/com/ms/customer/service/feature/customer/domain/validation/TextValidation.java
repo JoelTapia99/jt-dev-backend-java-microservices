@@ -2,7 +2,7 @@ package com.ms.customer.service.feature.customer.domain.validation;
 
 import com.ms.customer.service.feature.customer.domain.exception.InvalidCustomerException;
 
-public class TextValidation {
+public final class TextValidation {
     public static void isRequired(String value, String field) {
         if (value == null || value.isBlank()) {
             throw new InvalidCustomerException(field + " es obligatorio");
