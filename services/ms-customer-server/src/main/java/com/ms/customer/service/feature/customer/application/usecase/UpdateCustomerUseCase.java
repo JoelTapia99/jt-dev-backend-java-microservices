@@ -24,51 +24,88 @@ public class UpdateCustomerUseCase {
             UUID customerId,
             UpdateCustomerCommand command
     ) {
-        return this.update(customerId, command);
+        Customer customer = findCustomer(customerId);
+
+        return update(customer, command);
     }
 
     public CustomerResult executePartial(
             UUID customerId,
             PatchCustomerCommand command
     ) {
-        return this.patch(customerId, command);
+        Customer customer = findCustomer(customerId);
+
+        UpdateCustomerCommand updateCommand =
+                new UpdateCustomerCommand(
+                        ClazzValidator.valueOrDefault(
+                                command.name(), customer.getName()
+                        ),
+                        ClazzValidator.valueOrDefault(
+                                command.gender(), customer.getGender()
+                        ),
+                        ClazzValidator.valueOrDefault(
+                                command.age(), customer.getAge()
+                        ),
+                        ClazzValidator.valueOrDefault(
+                                command.identification(),
+                                customer.getIdentification()
+                        ),
+                        ClazzValidator.valueOrDefault(
+                                command.address(), customer.getAddress()
+                        ),
+                        ClazzValidator.valueOrDefault(
+                                command.phone(), customer.getPhone()
+                        ),
+                        command.password(),
+                        ClazzValidator.valueOrDefault(
+                                command.active(), customer.isActive()
+                        )
+                );
+
+        return update(customer, updateCommand);
     }
 
-    private Customer getCustomerIfIdExist(UUID customerId) throws CustomerNotFoundException {
-        return customerRepository
-                .findByCustomerId(customerId)
+    private Customer findCustomer(UUID customerId) {
+        return customerRepository.findByCustomerId(customerId)
                 .orElseThrow(
                         () -> new CustomerNotFoundException(customerId)
                 );
     }
 
-    private void verifyIfIdentificationExist(UUID customerId,
-                                             String identification) throws InvalidCustomerException, CustomerAlreadyExistsException {
-        if (identification == null
-                || identification.isBlank()) {
+    private void validateIdentification(
+            Customer customer,
+            String identification
+    ) {
+        if (identification == null || identification.isBlank()) {
             throw new InvalidCustomerException(
                     "La identificación es obligatoria"
             );
         }
 
-        identification = identification.strip();
+        String normalizedIdentification = identification.strip();
 
-        boolean identificationExists = customerRepository
+        if (normalizedIdentification.equals(customer.getIdentification())) {
+            return;
+        }
+
+        boolean exists = customerRepository
                 .existsByIdentificationAndCustomerIdNot(
-                        identification,
-                        customerId
+                        normalizedIdentification,
+                        customer.getCustomerId()
                 );
 
-        if (identificationExists) {
-            throw new CustomerAlreadyExistsException(identification);
+        if (exists) {
+            throw new CustomerAlreadyExistsException(
+                    normalizedIdentification
+            );
         }
     }
 
-    private CustomerResult update(UUID customerId,
-                                  UpdateCustomerCommand command) {
-
-        Customer customer = getCustomerIfIdExist(customerId);
-        verifyIfIdentificationExist(customerId, command.identification());
+    private CustomerResult update(
+            Customer customer,
+            UpdateCustomerCommand command
+    ) {
+        validateIdentification(customer, command.identification());
 
         customer.update(
                 command.name(),
@@ -86,27 +123,8 @@ public class UpdateCustomerUseCase {
             );
         }
 
-        Customer updatedCustomer = customerRepository.save(customer);
-
-        return CustomerResult.from(updatedCustomer);
-    }
-
-    private CustomerResult patch(UUID customerId, PatchCustomerCommand command) {
-        Customer customer = getCustomerIfIdExist(customerId);
-        verifyIfIdentificationExist(customerId, command.identification());
-
-        customer.update(
-                ClazzValidator.valueOrDefault(command.name(), customer.getName()),
-                ClazzValidator.valueOrDefault(command.gender(), customer.getGender()),
-                ClazzValidator.valueOrDefault(command.age(), customer.getAge()),
-                ClazzValidator.valueOrDefault(command.identification(), customer.getIdentification()),
-                ClazzValidator.valueOrDefault(command.address(), customer.getAddress()),
-                ClazzValidator.valueOrDefault(command.phone(), customer.getPhone()),
-                command.active()
+        return CustomerResult.from(
+                customerRepository.save(customer)
         );
-
-        Customer updatedCustomer = customerRepository.save(customer);
-
-        return CustomerResult.from(updatedCustomer);
     }
 }
