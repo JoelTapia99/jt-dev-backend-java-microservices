@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{BASE_URL}}/reportes?customerId={{CUSTOMER_ID}}&fecha=2026-12-01,2026-12-17"
+method: GET
+queryParams:
+  customerId: "{{CUSTOMER_ID}}"
+  fecha: 2026-12-01,2026-12-17
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Account statement generated successfully", function () {
+          pm.response.to.have.status(200);
+
+          const response = pm.response.json();
+
+          pm.expect(response.customerId)
+              .to.eql(pm.environment.get("CUSTOMER_ID"));
+
+          pm.expect(response.accounts).to.be.an("array");
+      });
+    language: text/javascript
+order: 1000
