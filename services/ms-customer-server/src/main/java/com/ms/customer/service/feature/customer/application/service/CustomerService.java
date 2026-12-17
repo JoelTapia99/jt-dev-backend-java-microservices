@@ -11,11 +11,13 @@ import com.ms.customer.service.feature.customer.application.usecase.UpdateCustom
 import com.ms.customer.service.feature.customer.domain.model.Customer;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
 
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class CustomerService {
 
     private final CustomerRepository customerRepository;
