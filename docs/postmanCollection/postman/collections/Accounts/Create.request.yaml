@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{BASE_URL}}/cuentas"
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"customerId\": \"{{CUSTOMER_ID}}\",\r
+
+    \    \"accountNumber\": \"478758\",\r
+
+    \    \"accountType\": \"SAVINGS\",\r
+
+    \    \"initialBalance\": 1000,\r
+
+    \    \"active\": true\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Account created successfully", function () {
+          pm.response.to.have.status(201);
+      });
+
+      if (pm.response.code === 201) {
+          const response = pm.response.json();
+
+          pm.environment.set(
+              "ACCOUNT_ID",
+              response.id
+          );
+      }
+    language: text/javascript
+order: 1000

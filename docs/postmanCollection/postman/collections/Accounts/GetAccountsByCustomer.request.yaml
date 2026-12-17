@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{BASE_URL}}/cuentas?customerId={{CUSTOMER_ID}}"
+method: GET
+queryParams:
+  customerId: "{{CUSTOMER_ID}}"
+order: 3000

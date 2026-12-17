@@ -2,3 +2,7 @@ name: dev
 values:
   - key: BASE_URL
     value: ''
+  - key: CUSTOMER_ID
+    value: ''
+  - key: ACCOUNT_ID
+    value: ''
