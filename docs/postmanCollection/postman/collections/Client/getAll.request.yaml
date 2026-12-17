@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{BASE_URL}}/clientes"
+method: GET
+body:
+  type: json
+  content: ""
+order: 5000
