@@ -4,6 +4,7 @@ import com.ms.account.service.feature.account.application.repository.AccountRepo
 import com.ms.account.service.feature.account.application.service.AccountService;
 import com.ms.account.service.feature.account.application.usecase.CreateAccountUseCase;
 import com.ms.account.service.feature.account.application.usecase.UpdateAccountUseCase;
+import com.ms.account.service.feature.customerreference.application.repository.CustomerReferenceRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -12,9 +13,13 @@ public class AccountBeanConfig {
 
     @Bean
     public CreateAccountUseCase createAccountUseCase(
-            AccountRepository accountRepository
+            AccountRepository accountRepository,
+            CustomerReferenceRepository customerReferenceRepository
     ) {
-        return new CreateAccountUseCase(accountRepository);
+        return new CreateAccountUseCase(
+                accountRepository,
+                customerReferenceRepository
+        );
     }
 
     @Bean
