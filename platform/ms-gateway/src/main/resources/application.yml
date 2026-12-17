@@ -8,7 +8,23 @@ spring:
   config:
     import: "optional:configserver:http://${CONFIG_HOST:localhost}:${CONFIG_PORT:8888}"
 
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: customer-service
+              uri: lb://ms-customer-server
+              predicates:
+                - Path=/clientes,/clientes/**
+
 eureka:
   client:
     service-url:
       defaultZone: http://${EUREKA_HOST:localhost}:${EUREKA_PORT:8761}/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

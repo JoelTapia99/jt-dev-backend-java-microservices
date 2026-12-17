@@ -73,6 +73,36 @@ services:
     networks:
       - banking-network
 
+  ms-gateway:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.java
+      args:
+        MODULE_NAME: ms-gateway
+        MODULE_PATH: platform/ms-gateway
+
+    image: banking/ms-gateway:1.0
+
+    environment:
+      GATEWAY_PORT: ${GATEWAY_PORT:-8080}
+
+      EUREKA_HOST: ${EUREKA_HOST:-ms-eureka}
+      EUREKA_PORT: ${EUREKA_PORT:-8761}
+
+      SPRING_CLOUD_CONFIG_ENABLED: "false"
+
+    ports:
+      - "${GATEWAY_PORT:-8080}:${GATEWAY_PORT:-8080}"
+
+    depends_on:
+      ms-eureka:
+        condition: service_started
+
+    restart: on-failure
+
+    networks:
+      - banking-network
+
   ms-customer-server:
     build:
       context: .
