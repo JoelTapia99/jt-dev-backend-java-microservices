@@ -3,11 +3,5 @@ url: "{{BASE_URL}}/cuentas/{{ACCOUNT_ID}}"
 method: PUT
 body:
   type: json
-  content: "{\r
-
-    \    \"accountType\": \"CHECKING\",\r
-
-    \    \"active\": true\r
-
-    }"
+  content: "{\r\n    \"active\": true\r\n}"
 order: 5000
