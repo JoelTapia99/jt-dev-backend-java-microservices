@@ -61,30 +61,6 @@ public class CustomerService {
             UUID customerId,
             PatchCustomerCommand command
     ) {
-        Customer current = findCustomer(customerId);
-
-        UpdateCustomerCommand updateCommand =
-                new UpdateCustomerCommand(
-                        valueOrDefault(command.name(), current.getName()),
-                        valueOrDefault(command.gender(), current.getGender()),
-                        valueOrDefault(command.age(), current.getAge()),
-                        valueOrDefault(
-                                command.identification(),
-                                current.getIdentification()
-                        ),
-                        valueOrDefault(
-                                command.address(),
-                                current.getAddress()
-                        ),
-                        valueOrDefault(command.phone(), current.getPhone()),
-                        command.password(),
-                        valueOrDefault(command.active(), current.isActive())
-                );
-
-        return updateCustomerUseCase.execute(customerId, updateCommand);
-    }
-
-    private static <T> T valueOrDefault(T value, T defaultValue) {
-        return value != null ? value : defaultValue;
+        return updateCustomerUseCase.executePartial(customerId, command);
     }
 }
