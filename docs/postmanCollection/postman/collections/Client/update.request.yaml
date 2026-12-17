@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{BASE_URL}}/clientes/b8f4038c-31d8-4017-b0c2-c5782b4f1b15"
+url: "{{BASE_URL}}/clientes/f3d06ee3-89bd-4e9a-a9b6-d8a4fabde93d"
 method: PUT
 body:
   type: json
@@ -20,4 +20,4 @@ body:
     \  \"active\": true\r
 
     }"
-order: 4000
+order: 3000
