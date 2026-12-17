@@ -1,12 +1,11 @@
 package com.ms.account.service.shared.api.exception;
 
-import com.ms.customer.service.shared.api.exception.ErrorResponse;
-import com.ms.customer.service.shared.application.exception.ResourceConflictException;
-import com.ms.customer.service.shared.application.exception.ResourceNotFoundException;
-import com.ms.customer.service.shared.domain.exception.DomainException;
-
+import com.ms.account.service.shared.application.exception.ResourceConflictException;
+import com.ms.account.service.shared.application.exception.ResourceNotFoundException;
+import com.ms.account.service.shared.domain.exception.DomainException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -43,6 +42,20 @@ public class GlobalExceptionHandler {
         return buildResponse(
                 HttpStatus.CONFLICT,
                 exception.getMessage(),
+                request,
+                Map.of()
+        );
+    }
+
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<ErrorResponse> handleOptimisticLocking(
+            OptimisticLockingFailureException exception,
+            HttpServletRequest request
+    ) {
+        return buildResponse(
+                HttpStatus.CONFLICT,
+                "El recurso fue modificado por otra operación. "
+                        + "Intente nuevamente",
                 request,
                 Map.of()
         );
