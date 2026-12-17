@@ -47,7 +47,7 @@ public class UpdateAccountUseCase {
     }
 
     private Account findAccount(UUID id) {
-        return accountRepository.findById(id)
+        return accountRepository.findByIdForUpdate(id)
                 .orElseThrow(
                         () -> new AccountNotFoundException(id)
                 );

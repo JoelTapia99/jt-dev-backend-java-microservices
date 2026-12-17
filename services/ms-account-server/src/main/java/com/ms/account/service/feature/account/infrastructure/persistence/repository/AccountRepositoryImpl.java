@@ -82,4 +82,10 @@ public class AccountRepositoryImpl implements AccountRepository {
 
         jpaRepository.delete(entity);
     }
+
+    @Override
+    public Optional<Account> findByIdForUpdate(UUID id) {
+        return jpaRepository.findByIdForUpdate(id)
+                .map(mapper::toDomain);
+    }
 }

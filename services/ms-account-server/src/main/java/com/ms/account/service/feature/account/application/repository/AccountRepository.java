@@ -19,4 +19,6 @@ public interface AccountRepository {
     boolean existsByAccountNumber(String accountNumber);
 
     void delete(Account account);
+
+    Optional<Account> findByIdForUpdate(UUID id);
 }
