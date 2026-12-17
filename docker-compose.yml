@@ -15,6 +15,7 @@ services:
 
     volumes:
       - customer-db-data:/var/lib/postgresql/data
+      - ./infrastructure/database/customer:/docker-entrypoint-initdb.d:ro
 
     healthcheck:
       test:
@@ -40,6 +41,7 @@ services:
 
     volumes:
       - account-db-data:/var/lib/postgresql/data
+      - ./infrastructure/database/account:/docker-entrypoint-initdb.d:ro
 
     healthcheck:
       test:
@@ -154,7 +156,7 @@ services:
       EUREKA_HOST: ${EUREKA_HOST:-ms-eureka}
       EUREKA_PORT: ${EUREKA_PORT:-8761}
 
-      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
+      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-validate}
 
       SPRING_CLOUD_CONFIG_ENABLED: "false"
 
@@ -203,7 +205,7 @@ services:
       EUREKA_HOST: ${EUREKA_HOST:-ms-eureka}
       EUREKA_PORT: ${EUREKA_PORT:-8761}
 
-      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
+      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-validate}
 
       SPRING_CLOUD_CONFIG_ENABLED: "false"
 
