@@ -23,7 +23,7 @@ public class CustomerRepositoryImpl implements CustomerRepository {
 
         CustomerEntity entity = mapper.toEntity(customer);
 
-        CustomerEntity savedEntity = jpaRepository.saveAndFlush(entity);
+        CustomerEntity savedEntity = jpaRepository.save(entity);
 
         return mapper.toDomain(savedEntity);
     }
