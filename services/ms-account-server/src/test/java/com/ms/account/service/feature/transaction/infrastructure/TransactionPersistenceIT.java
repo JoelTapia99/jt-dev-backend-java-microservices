@@ -76,7 +76,6 @@ class TransactionPersistenceIT {
         account.setInitialBalance(new BigDecimal("1000.00"));
         account.setAvailableBalance(new BigDecimal("1000.00"));
         account.setActive(true);
-        account.setVersion(0L);
         accountJpaRepository.saveAndFlush(account);
     }
 

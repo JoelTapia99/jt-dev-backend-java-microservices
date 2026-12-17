@@ -68,19 +68,30 @@ class CustomerServiceTest {
     }
 
     @Test
-    void shouldDeleteExistingCustomer() {
-        UUID id = UUID.randomUUID();
+    void shouldDeleteExistingCustomerAndPublishEvent() {
+
         Customer customer = Customer.create(
-                "Jose", Gender.MALE, 30, "123",
-                "Address", "Phone", "hash", true);
-        // find by id must use customerId; restore to align with requested id
-        Customer stored = Customer.restore(
-                UUID.randomUUID(), id, "Jose", Gender.MALE, 30,
-                "123", "Address", "Phone", "hash", true);
-        when(repository.findByCustomerId(id)).thenReturn(Optional.of(stored));
+                "Jose",
+                Gender.MALE,
+                30,
+                "1712345678",
+                "Address",
+                "098254785",
+                "hash",
+                true
+        );
 
-        service.delete(id);
+        UUID customerId = customer.getCustomerId();
 
-        verify(repository).delete(stored);
+        when(repository.findByCustomerId(customerId))
+                .thenReturn(Optional.of(customer));
+
+        service.delete(customerId);
+
+        verify(repository).delete(customer);
+
+        verify(eventPublisher).deleted(
+                CustomerEvent.from(customer)
+        );
     }
 }
