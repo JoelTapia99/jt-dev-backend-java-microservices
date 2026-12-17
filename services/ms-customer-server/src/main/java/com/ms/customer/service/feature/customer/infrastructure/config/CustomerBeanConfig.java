@@ -1,5 +1,6 @@
 package com.ms.customer.service.feature.customer.infrastructure.config;
 
+import com.ms.customer.service.feature.customer.application.contract.CustomerEventPublisher;
 import com.ms.customer.service.feature.customer.application.contract.PasswordHasher;
 import com.ms.customer.service.feature.customer.application.repository.CustomerRepository;
 import com.ms.customer.service.feature.customer.application.service.CustomerService;
@@ -38,12 +39,14 @@ public class CustomerBeanConfig {
     public CustomerService customerService(
             CustomerRepository customerRepository,
             CreateCustomerUseCase createCustomerUseCase,
-            UpdateCustomerUseCase updateCustomerUseCase
+            UpdateCustomerUseCase updateCustomerUseCase,
+            CustomerEventPublisher eventPublisher
     ) {
         return new CustomerService(
                 customerRepository,
                 createCustomerUseCase,
-                updateCustomerUseCase
+                updateCustomerUseCase,
+                eventPublisher
         );
     }
 }

@@ -2,29 +2,6 @@ name: banking-microservices
 
 services:
 
-  ms-eureka:
-    build:
-      context: .
-      dockerfile: infrastructure/docker/Dockerfile.java
-      args:
-        MODULE_NAME: ms-eureka
-        MODULE_PATH: platform/ms-eureka
-
-    image: banking/ms-eureka:1.0
-
-    environment:
-      EUREKA_PORT: ${EUREKA_PORT:-8761}
-      EUREKA_HOST: ms-eureka
-      EUREKA_ENABLE_SELF_PRESERVATION: ${EUREKA_ENABLE_SELF_PRESERVATION:-true}
-      EUREKA_EVICTION_INTERVAL_MS: ${EUREKA_EVICTION_INTERVAL_MS:-60000}
-      SPRING_CLOUD_CONFIG_ENABLED: "false"
-
-    ports:
-      - "${EUREKA_PORT:-8761}:${EUREKA_PORT:-8761}"
-
-    networks:
-      - banking-network
-
   customer-db:
     image: postgres:17
 
@@ -71,6 +48,54 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+    networks:
+      - banking-network
+
+  rabbitmq:
+    image: rabbitmq:4-management
+
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME:?Username is required}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Password is required}
+
+    ports:
+      - "127.0.0.1:${RABBITMQ_PORT:-5672}:5672"
+      - "127.0.0.1:${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
+
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    restart: unless-stopped
+
+    networks:
+      - banking-network
+
+  ms-eureka:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.java
+      args:
+        MODULE_NAME: ms-eureka
+        MODULE_PATH: platform/ms-eureka
+
+    image: banking/ms-eureka:1.0
+
+    environment:
+      EUREKA_PORT: ${EUREKA_PORT:-8761}
+      EUREKA_HOST: ms-eureka
+      EUREKA_ENABLE_SELF_PRESERVATION: ${EUREKA_ENABLE_SELF_PRESERVATION:-true}
+      EUREKA_EVICTION_INTERVAL_MS: ${EUREKA_EVICTION_INTERVAL_MS:-60000}
+      SPRING_CLOUD_CONFIG_ENABLED: "false"
+
+    ports:
+      - "${EUREKA_PORT:-8761}:${EUREKA_PORT:-8761}"
 
     networks:
       - banking-network
@@ -135,6 +160,11 @@ services:
 
       EUREKA_PREFER_IP_ADDRESS: ${EUREKA_PREFER_IP_ADDRESS:-false}
 
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME:?Username is required}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Password is required}
+
     ports:
       - "${CUSTOMER_PORT:-8090}:${CUSTOMER_PORT:-8090}"
 
@@ -143,6 +173,8 @@ services:
         condition: service_healthy
       ms-eureka:
         condition: service_started
+      rabbitmq:
+        condition: service_healthy
 
     restart: on-failure
 
@@ -177,6 +209,11 @@ services:
 
       EUREKA_PREFER_IP_ADDRESS: ${EUREKA_PREFER_IP_ADDRESS:-false}
 
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME:?Username is required}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Password is required}
+
     ports:
       - "${ACCOUNT_PORT:-8091}:${ACCOUNT_PORT:-8091}"
 
@@ -185,6 +222,8 @@ services:
         condition: service_healthy
       ms-eureka:
         condition: service_started
+      rabbitmq:
+        condition: service_healthy
 
     restart: on-failure
 
@@ -198,3 +237,4 @@ networks:
 volumes:
   customer-db-data:
   account-db-data:
+  rabbitmq-data:
