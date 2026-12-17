@@ -24,15 +24,25 @@ public class CustomerService {
     private final CreateCustomerUseCase createCustomerUseCase;
     private final UpdateCustomerUseCase updateCustomerUseCase;
 
+    @Transactional
     public CustomerResult create(CreateCustomerCommand command) {
         return createCustomerUseCase.execute(command);
     }
 
+    @Transactional
     public CustomerResult update(
             UUID customerId,
             UpdateCustomerCommand command
     ) {
         return updateCustomerUseCase.execute(customerId, command);
+    }
+
+    @Transactional
+    public CustomerResult patch(
+            UUID customerId,
+            PatchCustomerCommand command
+    ) {
+        return updateCustomerUseCase.executePartial(customerId, command);
     }
 
     public CustomerResult findById(UUID customerId) {
@@ -46,6 +56,7 @@ public class CustomerService {
                 .toList();
     }
 
+    @Transactional
     public void delete(UUID customerId) {
         Customer customer = findCustomer(customerId);
 
@@ -57,12 +68,5 @@ public class CustomerService {
                 .orElseThrow(
                         () -> new CustomerNotFoundException(customerId)
                 );
-    }
-
-    public CustomerResult patch(
-            UUID customerId,
-            PatchCustomerCommand command
-    ) {
-        return updateCustomerUseCase.executePartial(customerId, command);
     }
 }
